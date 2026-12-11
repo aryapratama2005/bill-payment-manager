@@ -1,0 +1,12 @@
+/* PRINT — hanya bill yang dicetak, tanpa sidebar/form/tombol */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; position: static !important; }
+  #print-area .bill {
+    box-shadow: none !important; width: 100% !important; min-height: 0 !important; margin: 0 auto;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body.print-receipt #print-area .bill { width: 80mm !important; font-size: 11px; }
+  #print-area .b-items tr, #print-area .b-bottom, #print-area .b-sign, #print-area .b-note { break-inside: avoid; page-break-inside: avoid; }
+}
